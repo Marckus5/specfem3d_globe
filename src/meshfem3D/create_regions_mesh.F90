@@ -52,7 +52,8 @@
 
   use shared_parameters, only: &
     R_CENTRAL_CUBE,RICB,RCMB,RINF, &
-    HDF5_ENABLED
+    HDF5_ENABLED, &
+    USE_CHECKERBOARD,CHECKERBOARD_XI,CHECKERBOARD_ETA
 
   use meshfem_par, only: &
     myrank,nspec,iregion_code, &
@@ -96,7 +97,8 @@
     rmassx,rmassy,rmassz,b_rmassx,b_rmassy, &
     rmass_ocean_load, &
     iMPIcut_xi,iMPIcut_eta, &
-    ispec_is_tiso
+    ispec_is_tiso, &
+    checkerboard_store
 
   ! absorb
   use regions_mesh_par2, only: iboun, nimin, nimax, njmin, njmax, nkmin_xi,nkmin_eta, &
@@ -174,6 +176,7 @@
   call create_regions_elements(ipass, &
                                NEX_PER_PROC_XI,NEX_PER_PROC_ETA, &
                                offset_proc_xi,offset_proc_eta)
+  ! TODO Put the USE_CHECKERBOARD HERE.
 
   ! at this point, we have created the cubed-sphere mesh that accommodates Moho variations, topography and ellipticity,
   ! together with the rheological properties on all GLL points.
@@ -545,6 +548,8 @@
   deallocate(ibelm_400_top,ibelm_400_bot)
   deallocate(ibelm_670_top,ibelm_670_bot)
   deallocate(normal_moho,normal_400,normal_670)
+  
+  if (USE_CHECKERBOARD) deallocate(checkerboard_store)
 
   end subroutine create_regions_mesh
 
@@ -558,7 +563,7 @@
 
   use constants
 
-  use shared_parameters, only: ratio_sampling_array
+  use shared_parameters, only: ratio_sampling_array, USE_CHECKERBOARD
 
   use meshfem_par, only: &
     nspec,iregion_code, &
@@ -615,6 +620,12 @@
            eta_anisostore(NGLLX,NGLLY,NGLLZ,nspec), &
            ispec_is_tiso(nspec),stat=ier)
   if (ier /= 0) stop 'Error in allocate 7'
+
+  ! TODO checkerboard
+  if (USE_CHECKERBOARD) then
+    allocate(checkerboard_store(NGLLX,NGLLY,NGLLZ,nspec),stat=ier)
+    if (ier /= 0) stop 'Error in allocate checkerboard'
+  endif
 
   kappavstore(:,:,:,:) = 0.0_CUSTOM_REAL
   kappahstore(:,:,:,:) = 0.0_CUSTOM_REAL
@@ -887,6 +898,8 @@
   ispec2D_moho_top = 0; ispec2D_moho_bot = 0
   ispec2D_400_top = 0; ispec2D_400_bot = 0
   ispec2D_670_top = 0; ispec2D_670_bot = 0
+  
+
 
   end subroutine crm_allocate_arrays
 

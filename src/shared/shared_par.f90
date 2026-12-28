@@ -106,6 +106,12 @@
   ! full gravity support
   logical :: FULL_GRAVITY = .false.
   integer :: POISSON_SOLVER = 0   ! 0 == builtin / 1 == PETSc solver
+  
+  ! checkerboard modification
+  logical :: USE_CHECKERBOARD = .false.
+  integer :: CHECKERBOARD_XI = 2
+  integer :: CHECKERBOARD_ETA = 2
+  integer :: CHECKERBOARD_Z = 2
 
   ! regional mesh cut-off
   logical :: REGIONAL_MESH_CUTOFF = .false.

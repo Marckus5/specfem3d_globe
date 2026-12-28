@@ -383,6 +383,9 @@
 
   ! name of the database file
   character(len=MAX_STRING_LEN) :: prname, prname_adios
+  
+  ! checkerboard mask store
+  real(kind=CUSTOM_REAL), dimension(:,:,:,:), allocatable :: checkerboard_store
 
   end module regions_mesh_par2
 

@@ -38,7 +38,7 @@
     IREGION_CRUST_MANTLE,IREGION_INNER_CORE,IREGION_OUTER_CORE, &
     myrank
 
-  use shared_parameters, only: R_PLANET_KM,MODEL_GLL,ADD_SCATTERING_PERTURBATIONS
+  use shared_parameters, only: R_PLANET_KM,MODEL_GLL,ADD_SCATTERING_PERTURBATIONS,USE_CHECKERBOARD,CHECKERBOARD_XI,CHECKERBOARD_ETA
 
   use meshfem_par, only: &
     RCMB,RICB,R670,RMOHO,RTOPDDOUBLEPRIME,R220, &
@@ -99,6 +99,11 @@
   ! thus please never remove the line below
   moho = 0.d0
   sediment = 0.d0
+  
+  if (USE_CHECKERBOARD) then
+
+
+  endif
 
   ! loops over all GLL points for this spectral element
   do k = 1,NGLLZ

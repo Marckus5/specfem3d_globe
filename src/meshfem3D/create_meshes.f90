@@ -99,7 +99,14 @@
       write(IMAIN,*) '  number of layers in infinite region        = ',1
       write(IMAIN,*)
     endif
+    if (USE_CHECKERBOARD) then
+      write(IMAIN,*) 'Incorporating checkerboard pattern'
+      write(IMAIN,*) '  number of divisions in xi = ',CHECKERBOARD_XI
+      write(IMAIN,*) '  number of divisions in eta = ',CHECKERBOARD_ETA
+      write(IMAIN,*)
+    endif
     write(IMAIN,*)
+
     call flush_IMAIN()
   endif
   call synchronize_all()
@@ -127,6 +134,7 @@
 
   ! make sure everybody is synchronized
   call synchronize_all()
+  
 
   !----
   !----  loop on all the regions of the mesh

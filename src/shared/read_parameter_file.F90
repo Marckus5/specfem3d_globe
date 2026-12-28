@@ -99,6 +99,14 @@
   call read_value_logical(ATTENUATION, 'ATTENUATION', ier)
   if (ier /= 0) stop 'an error occurred while reading the parameter file: ATTENUATION'
 
+  ! checkerboard pertubations for testing adjoint simulations
+  call read_value_logical(USE_CHECKERBOARD, 'USE_CHECKERBOARD', ier)
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: USE_CHECKERBOARD'
+  call read_value_integer(CHECKERBOARD_XI, 'CHECKERBOARD_XI', ier)
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: CHECKERBOARD_XI'
+  call read_value_integer(CHECKERBOARD_ETA, 'CHECKERBOARD_ETA', ier)
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: CHECKERBOARD_ETA'
+
   ! full gravity support
   if (GRAVITY) then
     call read_value_logical(FULL_GRAVITY, 'FULL_GRAVITY', ier)

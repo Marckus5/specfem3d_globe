@@ -82,6 +82,11 @@ FULL_GRAVITY                    = .false.
 # (the PETSc solver option needs the PETSc library installed; code configuration --with-petsc)
 POISSON_SOLVER                  = 0
 
+# add checkerboard pattern perturbation to velocity model (for testing adjoint simulations)
+USE_CHECKERBOARD                = .true.
+CHECKERBOARD_ETA                = 2
+CHECKERBOARD_XI                 = 2
+
 # record length in minutes
 RECORD_LENGTH_IN_MINUTES        = 2.5d0
 

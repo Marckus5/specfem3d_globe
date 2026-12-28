@@ -46,6 +46,7 @@ meshfem3D_MESHER_OBJECTS = \
 	$O/add_topography_410_650.check.o \
 	$O/add_topography_cmb.check.o \
 	$O/add_topography_icb.check.o \
+	$O/add_checkerboard.check.o \
 	$O/assemble_MPI_central_cube_mesh.check.o \
 	$O/calc_jacobian.check.o \
 	$O/check_mesh_resolution.check.o \
