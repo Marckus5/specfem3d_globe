@@ -176,7 +176,6 @@
   call create_regions_elements(ipass, &
                                NEX_PER_PROC_XI,NEX_PER_PROC_ETA, &
                                offset_proc_xi,offset_proc_eta)
-  ! TODO Put the USE_CHECKERBOARD HERE.
 
   ! at this point, we have created the cubed-sphere mesh that accommodates Moho variations, topography and ellipticity,
   ! together with the rheological properties on all GLL points.
@@ -549,7 +548,9 @@
   deallocate(ibelm_670_top,ibelm_670_bot)
   deallocate(normal_moho,normal_400,normal_670)
   
-  if (USE_CHECKERBOARD) deallocate(checkerboard_store)
+  ! deallocation
+  if (allocated(checkerboard_store)) deallocate(checkerboard_store)
+  ! alt: deallocate(checkerboard_store, stat=ier)
 
   end subroutine create_regions_mesh
 
@@ -623,7 +624,7 @@
 
   ! TODO checkerboard
   if (USE_CHECKERBOARD) then
-    allocate(checkerboard_store(NGLLX,NGLLY,NGLLZ,nspec),stat=ier)
+    allocate(checkerboard_store(nspec),stat=ier)
     if (ier /= 0) stop 'Error in allocate checkerboard'
   endif
 

@@ -102,10 +102,13 @@
   ! checkerboard pertubations for testing adjoint simulations
   call read_value_logical(USE_CHECKERBOARD, 'USE_CHECKERBOARD', ier)
   if (ier /= 0) stop 'an error occurred while reading the parameter file: USE_CHECKERBOARD'
+  ! optional
   call read_value_integer(CHECKERBOARD_XI, 'CHECKERBOARD_XI', ier)
-  if (ier /= 0) stop 'an error occurred while reading the parameter file: CHECKERBOARD_XI'
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: USE_CHECKERBOARD'
   call read_value_integer(CHECKERBOARD_ETA, 'CHECKERBOARD_ETA', ier)
-  if (ier /= 0) stop 'an error occurred while reading the parameter file: CHECKERBOARD_ETA'
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: USE_CHECKERBOARD'
+  call read_value_double_precision(CHECKERBOARD_PERTURBATION_PERCENT, 'CHECKERBOARD_PERTURBATION_PERCENT', ier)
+  if (ier /= 0) stop 'an error occurred while reading the parameter file: USE_CHECKERBOARD'
 
   ! full gravity support
   if (GRAVITY) then

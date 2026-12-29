@@ -21,12 +21,12 @@ GAMMA_ROTATION_AZIMUTH          = 0.d0
 
 # number of elements at the surface along the two sides of the first chunk
 # (must be multiple of 16 and 8 * multiple of NPROC below)
-NEX_XI                          = 64
-NEX_ETA                         = 64
+NEX_XI                          = 16
+NEX_ETA                         = 16
 
 # number of MPI processors along the two sides of the first chunk
-NPROC_XI                        = 2
-NPROC_ETA                       = 2
+NPROC_XI                        = 1
+NPROC_ETA                       = 1
 
 #-----------------------------------------------------------
 #
@@ -84,8 +84,9 @@ POISSON_SOLVER                  = 0
 
 # add checkerboard pattern perturbation to velocity model (for testing adjoint simulations)
 USE_CHECKERBOARD                = .true.
-CHECKERBOARD_ETA                = 2
-CHECKERBOARD_XI                 = 2
+CHECKERBOARD_ETA                = 8
+CHECKERBOARD_XI                 = 8
+CHECKERBOARD_PERTURBATION_PERCENT = 1.00
 
 # record length in minutes
 RECORD_LENGTH_IN_MINUTES        = 2.5d0
@@ -99,7 +100,7 @@ RECORD_LENGTH_IN_MINUTES        = 2.5d0
 ## regional mesh cut-off
 # using this flag will cut-off the mesh in the mantle at a layer matching to the given cut-off depth.
 # this flag only has an effect for regional simulations, i.e., for NCHUNKS values less than 6.
-REGIONAL_MESH_CUTOFF            = .false.
+REGIONAL_MESH_CUTOFF            = .true.
 
 # regional mesh cut-off depth (in km)
 # possible selections are: 24.4d0, 80.d0, 220.d0, 400.d0, 600.d0, 670.d0, 771.d0

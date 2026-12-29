@@ -112,6 +112,8 @@
   integer :: CHECKERBOARD_XI = 2
   integer :: CHECKERBOARD_ETA = 2
   integer :: CHECKERBOARD_Z = 2
+  double precision :: CHECKERBOARD_PERTURBATION_PERCENT = 0.05
+
 
   ! regional mesh cut-off
   logical :: REGIONAL_MESH_CUTOFF = .false.

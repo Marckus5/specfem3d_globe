@@ -172,6 +172,24 @@
                                    ispec2D_400_bot,ispec2D_670_top,ispec2D_670_bot, &
                                    ispec_is_tiso)
 
+      ! TODO Put the USE_CHECKERBOARD HERE.
+      call create_checkerboard_mask(ilayer,ichunk,ispec_count,ipass, &
+                                   ifirst_region,ilast_region,iregion_code, &
+                                   nspec,NCHUNKS,NUMBER_OF_MESH_LAYERS, &
+                                   NPROC_XI,NPROC_ETA,NEX_PER_PROC_XI,NEX_PER_PROC_ETA, &
+                                   ner_without_doubling, &
+                                   INCLUDE_CENTRAL_CUBE, &
+                                   rmin,rmax,r_moho,r_400,r_670, &
+                                   iMPIcut_xi,iMPIcut_eta, &
+                                   ANGULAR_WIDTH_XI_RAD,ANGULAR_WIDTH_ETA_RAD,iproc_xi,iproc_eta, &
+                                   rotation_matrix,idoubling,USE_ONE_LAYER_SB, &
+                                   stretch_tab, &
+                                   NSPEC2D_MOHO,NSPEC2D_400,NSPEC2D_670,nex_eta_moho, &
+                                   ibelm_moho_top,ibelm_moho_bot,ibelm_400_top,ibelm_400_bot,ibelm_670_top,ibelm_670_bot, &
+                                   normal_moho,normal_400,normal_670,jacobian2D_moho,jacobian2D_400,jacobian2D_670, &
+                                   ispec2D_moho_top,ispec2D_moho_bot,ispec2D_400_top, &
+                                   ispec2D_400_bot,ispec2D_670_top,ispec2D_670_bot, &
+                                   ispec_is_tiso)
 
       ! mesh doubling elements
       if (this_region_has_a_doubling(ilayer) ) then

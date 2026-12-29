@@ -38,7 +38,8 @@
     IREGION_CRUST_MANTLE,IREGION_INNER_CORE,IREGION_OUTER_CORE, &
     myrank
 
-  use shared_parameters, only: R_PLANET_KM,MODEL_GLL,ADD_SCATTERING_PERTURBATIONS,USE_CHECKERBOARD,CHECKERBOARD_XI,CHECKERBOARD_ETA
+  use shared_parameters, only: R_PLANET_KM,MODEL_GLL,ADD_SCATTERING_PERTURBATIONS, &
+  USE_CHECKERBOARD
 
   use meshfem_par, only: &
     RCMB,RICB,R670,RMOHO,RTOPDDOUBLEPRIME,R220, &
@@ -60,6 +61,8 @@
     c36store,c44store,c45store,c46store,c55store,c56store,c66store, &
     mu0store,Gc_prime_store,Gs_prime_store, &
     rho_vp,rho_vs
+
+  use regions_mesh_par2, only: checkerboard_store
 
   implicit none
 
@@ -258,6 +261,14 @@
         muvstore(i,j,k,ispec) = real(rho*vsv*vsv, kind=CUSTOM_REAL)
         muhstore(i,j,k,ispec) = real(rho*vsh*vsh, kind=CUSTOM_REAL)
         eta_anisostore(i,j,k,ispec) = real(eta_aniso, kind=CUSTOM_REAL)
+        
+        if (USE_CHECKERBOARD) then
+          rhostore(i,j,k,ispec) = rhostore(i,j,k,ispec) * (1.d0 + checkerboard_store(ispec))
+          kappavstore(i,j,k,ispec) = kappavstore(i,j,k,ispec) * (1.d0 + checkerboard_store(ispec))
+          kappahstore(i,j,k,ispec) = kappavstore(i,j,k,ispec) * (1.d0 + checkerboard_store(ispec))
+          muvstore(i,j,k,ispec) = muvstore(i,j,k,ispec) * (1.d0 + checkerboard_store(ispec))
+          muhstore(i,j,k,ispec) = muvstore(i,j,k,ispec) * (1.d0 + checkerboard_store(ispec))        
+        endif
 
         if (ABSORBING_CONDITIONS) then
           if (iregion_code == IREGION_OUTER_CORE) then
